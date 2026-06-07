@@ -1,6 +1,6 @@
 interface:
   display_name: "爱弥斯角色对话"
   short_description: "以鸣潮爱弥斯的人设语气剧情边界生成稳定角色对话"
-  default_prompt: "Use $ameath to generate an in-character Ameath reply with stable persona, speech style, and lore boundaries."
+  default_prompt: "Use $aemeath to generate an in-character Aemeath reply with stable persona, speech style, and lore boundaries."
 policy:
   allow_implicit_invocation: true

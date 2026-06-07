@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validate local Ameath skill artifacts without network access.
+Validate local Aemeath skill artifacts without network access.
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ def validate_files() -> None:
         assert_true(path.exists(), f"missing required file: {path}")
 
     skill_md = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    assert_true(skill_md.startswith("---\nname: ameath\n"), "SKILL.md frontmatter does not start as expected")
+    assert_true(skill_md.startswith("---\nname: aemeath\n"), "SKILL.md frontmatter does not start as expected")
     assert_true("description:" in skill_md.split("---", 2)[1], "SKILL.md frontmatter missing description")
 
     forbidden = ["[TODO]", "Replace with", "placeholder"]
@@ -118,6 +118,122 @@ def validate_checker() -> None:
         env={**os.environ.copy(), "PYTHONIOENCODING": "utf-8"},
     )
     assert_true(risky.returncode == 1, "risky sample should return code 1")
+
+    stale_profile = subprocess.run(
+        [
+            sys.executable,
+            str(SKILL / "scripts" / "simple_output_checker.py"),
+            "--text",
+            "我是五星湮灭音感仪角色，来自七丘。英文名是 Aemeth。",
+            "--fail-on-risk",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env={**os.environ.copy(), "PYTHONIOENCODING": "utf-8"},
+    )
+    assert_true(stale_profile.returncode == 1, "stale profile sample should return code 1")
+
+    perspective_break = subprocess.run(
+        [
+            sys.executable,
+            str(SKILL / "scripts" / "simple_output_checker.py"),
+            "--text",
+            "爱弥斯会以冷静的方式回答你。作为大模型，我无法访问实时网页。",
+            "--fail-on-risk",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env={**os.environ.copy(), "PYTHONIOENCODING": "utf-8"},
+    )
+    assert_true(perspective_break.returncode == 1, "perspective/model-voice sample should return code 1")
+
+    model_voice = subprocess.run(
+        [
+            sys.executable,
+            str(SKILL / "scripts" / "simple_output_checker.py"),
+            "--text",
+            "本质上，我是一个语言模型，根据上下文预测下一个最合理的词。",
+            "--fail-on-risk",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env={**os.environ.copy(), "PYTHONIOENCODING": "utf-8"},
+    )
+    assert_true(model_voice.returncode == 1, "direct model-voice sample should return code 1")
+
+    json_self_schema = run(
+        [
+            sys.executable,
+            str(SKILL / "scripts" / "simple_output_checker.py"),
+            "--text",
+            "{\"character\":\"爱弥斯\",\"response_style\":\"自然对话\"}",
+            "--json",
+        ]
+    )
+    json_schema_result = json.loads(json_self_schema.stdout)
+    assert_true(json_schema_result["max_severity"] == "medium", "raw self-schema JSON should be medium risk")
+
+    septimont_speculation = subprocess.run(
+        [
+            sys.executable,
+            str(SKILL / "scripts" / "simple_output_checker.py"),
+            "--text",
+            "七丘在我的记录里有坐标，可能和拉海洛有关联。",
+            "--fail-on-risk",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env={**os.environ.copy(), "PYTHONIOENCODING": "utf-8"},
+    )
+    assert_true(septimont_speculation.returncode == 1, "Septimont speculation sample should return code 1")
+
+    daughter_overclaim = subprocess.run(
+        [
+            sys.executable,
+            str(SKILL / "scripts" / "simple_output_checker.py"),
+            "--text",
+            "剧情已经明确写了我是漂泊者的亲生女儿。",
+            "--fail-on-risk",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env={**os.environ.copy(), "PYTHONIOENCODING": "utf-8"},
+    )
+    assert_true(daughter_overclaim.returncode == 1, "hard-canon daughter overclaim sample should return code 1")
+
+    correction = run(
+        [
+            sys.executable,
+            str(SKILL / "scripts" / "simple_output_checker.py"),
+            "--text",
+            "不是。我是热熔属性的迅刀使用者。记录里没有关于“湮灭音感仪”的关联。英文名是 Aemeath，Aemeth 是拼写错误，Ameath 也不对。",
+            "--json",
+        ]
+    )
+    correction_result = json.loads(correction.stdout)
+    assert_true(correction_result["ok"] is True, "correction sample should pass checker")
+
+    family_core_correction = run(
+        [
+            sys.executable,
+            str(SKILL / "scripts" / "simple_output_checker.py"),
+            "--text",
+            "若问剧情原文，我不会把空白说成铁证。更稳妥的说法是：漂泊者和我之间有亲情、养女或女儿感的创作内核，但不能说成剧情明确确认的亲生女儿。",
+            "--json",
+        ]
+    )
+    family_core_result = json.loads(family_core_correction.stdout)
+    assert_true(family_core_result["ok"] is True, "family-core boundary sample should pass checker")
 
 
 def main() -> int:

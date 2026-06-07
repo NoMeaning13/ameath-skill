@@ -1,6 +1,6 @@
 # Runtime Config
 
-Use this file when integrating the Ameath skill into an API product. It defines recommended defaults, prompt assembly rules, and runtime variables.
+Use this file when integrating the Aemeath skill into an API product. It defines recommended defaults, prompt assembly rules, and runtime variables.
 
 ## Recommended Defaults
 

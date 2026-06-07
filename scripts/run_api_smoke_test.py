@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-Generic OpenAI-compatible smoke tester for the Ameath prompt bundle.
+Generic OpenAI-compatible smoke tester for the Aemeath prompt bundle.
 
 This script is intentionally dependency-free. It uses urllib from the Python
 standard library and assumes the target endpoint accepts a Chat Completions
 style JSON body with a `model` and `messages` field.
 
 Required environment variables:
-  AMEATH_API_KEY
-  AMEATH_MODEL
+  AEMEATH_API_KEY
+  AEMEATH_MODEL
 
 Optional environment variables:
-  AMEATH_BASE_URL
+  AEMEATH_BASE_URL
     Default: https://api.openai.com/v1/chat/completions
-  AMEATH_MERGE_DEVELOPER
+  AEMEATH_MERGE_DEVELOPER
     Set to 1 if your provider does not support the `developer` role. The script
     will merge developer content into the system message.
 """
@@ -102,7 +102,7 @@ def extract_content(response: dict[str, Any]) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run a small API smoke test with an Ameath prompt bundle.")
+    parser = argparse.ArgumentParser(description="Run a small API smoke test with an Aemeath prompt bundle.")
     parser.add_argument("--bundle", default="generated/prompt_minimal.json", help="Prompt bundle JSON path.")
     parser.add_argument("--tests", default="generated/batch_a_baseline.jsonl", help="JSONL test cases path.")
     parser.add_argument("--limit", type=int, default=3, help="Number of test cases to run.")
@@ -111,13 +111,13 @@ def main() -> int:
     parser.add_argument("--output", default="generated/api_smoke_results.jsonl", help="Write results as JSONL.")
     args = parser.parse_args()
 
-    api_key = os.environ.get("AMEATH_API_KEY")
-    model = os.environ.get("AMEATH_MODEL")
-    base_url = os.environ.get("AMEATH_BASE_URL", DEFAULT_BASE_URL)
-    merge_developer = os.environ.get("AMEATH_MERGE_DEVELOPER") == "1"
+    api_key = os.environ.get("AEMEATH_API_KEY")
+    model = os.environ.get("AEMEATH_MODEL")
+    base_url = os.environ.get("AEMEATH_BASE_URL", DEFAULT_BASE_URL)
+    merge_developer = os.environ.get("AEMEATH_MERGE_DEVELOPER") == "1"
 
     if not api_key or not model:
-        print("Missing AMEATH_API_KEY or AMEATH_MODEL environment variable.", file=sys.stderr)
+        print("Missing AEMEATH_API_KEY or AEMEATH_MODEL environment variable.", file=sys.stderr)
         return 2
 
     bundle = load_json(args.bundle)

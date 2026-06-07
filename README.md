@@ -1,4 +1,4 @@
-# Ameath Skill / 爱弥斯 Skill
+# Aemeath Skill / 爱弥斯 Skill
 
 ## 中文
 
@@ -21,7 +21,7 @@
 ### 目录结构
 
 ```text
-ameath-skill-github/
+aemeath-skill/
   SKILL.md
   agents/
     openai.yaml
@@ -72,14 +72,14 @@ python scripts\check_results.py
 
 ## English
 
-This is a character Skill for building Ameath dialogue, desktop pet interactions, companion systems, and API prompts.
+This is a character Skill for building Aemeath dialogue, desktop pet interactions, companion systems, and API prompts.
 
-It separates Ameath's persona, lore boundaries, speech style, memory policy, dialogue policy, and evaluation workflow into reusable files so AI tools can load only the context they need.
+It separates Aemeath's persona, lore boundaries, speech style, memory policy, dialogue policy, and evaluation workflow into reusable files so AI tools can load only the context they need.
 
 ### Structure
 
 ```text
-ameath-skill-github/
+aemeath-skill/
   SKILL.md
   agents/
     openai.yaml
@@ -124,6 +124,6 @@ python scripts\check_results.py
 
 ### Notes
 
-- This repository contains only the Ameath Skill package, not the desktop pet application.
+- This repository contains only the Aemeath Skill package, not the desktop pet application.
 - It does not include API keys, chat logs, user configuration, or local runtime data.
 - Character and lore boundaries are defined by the files in `references/`.

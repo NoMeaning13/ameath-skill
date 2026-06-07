@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Export Ameath test prompts from references/test-prompts.md.
+Export Aemeath test prompts from references/test-prompts.md.
 
 The output can be used by a separate API test harness. This script only parses
 and exports prompt text; it does not call a model.
@@ -61,7 +61,7 @@ def as_cases(batches: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Export Ameath test prompts as JSON or JSONL.")
+    parser = argparse.ArgumentParser(description="Export Aemeath test prompts as JSON or JSONL.")
     parser.add_argument("--test-file", default=str(DEFAULT_TEST_FILE), help="Path to test-prompts.md.")
     parser.add_argument("--batch", help="Only export one batch letter, such as A or C.")
     parser.add_argument("--jsonl", action="store_true", help="Write one test case per JSONL line.")

@@ -18,7 +18,7 @@ CHECKER = SCRIPT_DIR / "simple_output_checker.py"
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Check API smoke-test result JSONL for obvious Ameath output risks.")
+    parser = argparse.ArgumentParser(description="Check API smoke-test result JSONL for obvious Aemeath output risks.")
     parser.add_argument("--results", default="generated/api_smoke_results.jsonl")
     parser.add_argument("--output", default="generated/api_smoke_check.jsonl")
     args = parser.parse_args()

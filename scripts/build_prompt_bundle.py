@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build API-ready prompt messages from the Ameath skill references.
+Build API-ready prompt messages from the Aemeath skill references.
 
 This script does not call any model API. It only assembles system/developer
 messages so an application can pass them to its own chat-completions layer.
@@ -136,8 +136,8 @@ def build_bundle(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build API-ready messages from the Ameath skill.")
-    parser.add_argument("--skill-dir", default=str(DEFAULT_SKILL_DIR), help="Path to the ameath skill directory.")
+    parser = argparse.ArgumentParser(description="Build API-ready messages from the Aemeath skill.")
+    parser.add_argument("--skill-dir", default=str(DEFAULT_SKILL_DIR), help="Path to the Aemeath skill directory.")
     parser.add_argument(
         "--profile",
         choices=["minimal", "lore", "style", "longterm", "full"],
